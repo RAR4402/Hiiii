@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone Habits for Healthy Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --primary: #8b5cf6;
+  --secondary: #3b82f6;
+  --accent: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark-bg: #0f172a;
+  --darker-bg: #020617;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --glass: rgba(30, 41, 59, 0.5);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--darker-bg);
+  color: var(--text);
+  overflow-x:hidden;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+  z-index: -1;
+  animation: bgShift 20s ease infinite;
+}
+@keyframes bgShift {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.7;}
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 1.5rem;
+  backdrop-filter:blur(20px);
+  background:var(--glass);
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+  animation: slideDown 0.6s ease;
+}
+@keyframes slideDown {
+  from {transform: translateY(-100%); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+header h1 {
+  font-size:1.4rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing:0.5px;
+  animation: glow 3s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% {filter: brightness(1);}
+  50% {filter: brightness(1.3);}
+}
+.nav-links {
+  display:flex;
+  gap:1.5rem;
+}
+.nav-links a {
+  text-decoration:none;
+  color: var(--text);
+  font-weight:500;
+  position:relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0%;
+  height:2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition:width 0.3s;
+}
+.nav-links a:hover {color: var(--primary);}
+.nav-links a:hover::after {width:100%;}
+.hamburger {
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+.hamburger div {
+  width:25px;height:3px;background:var(--primary);margin:4px;transition:0.3s;
+}
+@media(max-width:768px){
+  .nav-links {
+    position:fixed;
+    top:60px;right:-100%;
+    flex-direction:column;
+    background:var(--card-bg);
+    backdrop-filter: blur(20px);
+    width:200px;
+    padding:1rem;
+    transition:all 0.4s ease;
+    border-left: 1px solid rgba(139, 92, 246, 0.3);
+  }
+  .nav-links.active {right:0;}
+  .hamburger {display:flex;}
+}
+section {
+  min-height:calc(100vh - 60px);
+  padding:2rem 1.5rem;
+  display:none;
+  animation:fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+  from{opacity:0;transform: translateY(20px);}
+  to{opacity:1;transform: translateY(0);}
+}
+.active-section {display:block;}
+
+.container {
+  background:var(--card-bg);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  padding:2.5rem;
+  max-width:700px;
+  margin:auto;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  animation: scaleIn 0.5s ease;
+  min-height: 600px;
+}
+@keyframes scaleIn {
+  from{transform: scale(0.9); opacity: 0;}
+  to{transform: scale(1); opacity: 1;}
+}
+h2{
+  text-align:center;
+  margin-bottom:2rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2rem;
+}
+.input-group {
+  margin-bottom: 1.5rem;
+}
+input[type=number]{
+  width:100%;
+  padding:1rem;
+  border-radius:12px;
+  border:1px solid rgba(139, 92, 246, 0.3);
+  margin-bottom:1.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text);
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+input[type=number]:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+button {
+  width:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  color:#fff;
+  border:none;
+  padding:1rem;
+  border-radius:12px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+button:hover{transform:translateY(-2px); box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 6, 23, 0.95);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  z-index: 100;
+}
+.loading-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+.loader {
+  width: 80px;
+  height: 80px;
+  border: 6px solid rgba(139, 92, 246, 0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {transform: rotate(360deg);}
+}
+.loading-text {
+  position: absolute;
+  margin-top: 120px;
+  font-size: 1.1rem;
+  color: var(--text);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% {opacity: 1;}
+  50% {opacity: 0.5;}
+}
+
+.results-container {
+  display: none;
+  animation: slideUp 0.6s ease;
+}
+.results-container.active {
+  display: block;
+}
+.circle {
+  position:relative;width:200px;height:200px;margin:2rem auto;
+  animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+@keyframes popIn {
+  0% {transform: scale(0); opacity: 0;}
+  50% {transform: scale(1.1);}
+  100% {transform: scale(1); opacity: 1;}
+}
+circle{fill:none;stroke-width:14;stroke-linecap:round;}
+.bg{stroke:rgba(139, 92, 246, 0.2);}
+.progress{
+  stroke-dasharray:440;
+  stroke-dashoffset:440;
+  transition:stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 15px currentColor);
+}
+.circle span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-weight:700;
+  font-size:2.2rem;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+  animation: numberCount 1s ease;
+}
+@keyframes numberCount {
+  from {opacity: 0; transform: translate(-50%, -50%) scale(0.5);}
+  to {opacity: 1; transform: translate(-50%, -50%) scale(1);}
+}
+.result{
+  text-align:center;
+  font-weight:600;
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+  animation: slideUp 0.5s ease 0.3s backwards;
+}
+@keyframes slideUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.emoji-animation {
+  font-size: 3rem;
+  text-align: center;
+  margin: 1rem 0;
+  animation: bounce 1s ease;
+}
+@keyframes bounce {
+  0%, 100% {transform: translateY(0);}
+  25% {transform: translateY(-20px);}
+  50% {transform: translateY(0);}
+  75% {transform: translateY(-10px);}
+}
+.action-button {
+  background: linear-gradient(90deg, var(--danger), #dc2626);
+  margin-top: 1.5rem;
+  animation: slideUp 0.5s ease 0.5s backwards;
+  box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+}
+.action-button:hover {
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.6);
+}
+.action-button.moderate {
+  background: linear-gradient(90deg, var(--warning), #d97706);
+  box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4);
+}
+.action-button.moderate:hover {
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6);
+}
+canvas{margin-top:2rem; animation: slideUp 0.5s ease 0.7s backwards;}
+.tips-card{
+  background:var(--card-bg);
+  backdrop-filter:blur(15px);
+  padding:1.5rem;
+  border-radius:15px;
+  margin-bottom:1.2rem;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition:all 0.3s;
+  animation: fadeInLeft 0.6s ease;
+}
+@keyframes fadeInLeft {
+  from {opacity: 0; transform: translateX(-20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
+.tips-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px rgba(139, 92, 246, 0.3);
+  border-color: var(--primary);
+}
+.tips-card h3{
+  color:var(--primary);
+  margin-bottom:1rem;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+ul{margin-left:1.2rem;line-height:2; color: var(--text-dim);}
+li {margin-bottom: 0.7rem; transition: all 0.3s;}
+li:hover {color: var(--text); transform: translateX(5px);}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.stat-box {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: all 0.3s;
+}
+.stat-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+.stat-box .stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-box .stat-label {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.resource-link {
+  display: block;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: all 0.3s;
+}
+.resource-link:hover {
+  border-color: var(--primary);
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+}
+.challenge-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+  padding: 1.5rem;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.challenge-card h4 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.tip-category {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(139, 92, 246, 0.05);
+  border-radius: 10px;
+  border-left: 3px solid var(--primary);
+}
+.tip-category strong {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+footer{
+  text-align:center;
+  padding:1.5rem;
+  color:var(--text-dim);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📱 Healthy Phone Habits</h1>
+  <div class="nav-links" id="navLinks">
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('tips')">Tips</a>
+    <a href="#" onclick="showSection('stats')">Statistics</a>
+    <a href="#" onclick="showSection('challenges')">Challenges</a>
+    <a href="#" onclick="showSection('resources')">Resources</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="active-section">
+  <div class="container" style="position: relative;">
+    <div class="loading-overlay" id="loadingOverlay">
+      <div>
+        <div class="loader"></div>
+        <div class="loading-text">Analyzing your usage...</div>
+      </div>
+    </div>
+
+    <h2>Track Your Daily Screen Time</h2>
+    <div class="input-group">
+      <input type="number" id="screenTime" placeholder="Enter hours e.g. 4.5" step="0.1" min="0">
+      <button onclick="checkUsage()">Analyze My Usage</button>
+    </div>
+
+    <div class="results-container" id="resultsContainer">
+      <div class="emoji-animation" id="emojiAnimation"></div>
+
+      <div class="circle" id="circle">
+        <svg width="200" height="200">
+          <circle class="bg" cx="100" cy="100" r="70"></circle>
+          <circle class="progress" cx="100" cy="100" r="70"></circle>
+        </svg>
+        <span id="progressValue">0h</span>
+      </div>
+
+      <div id="result" class="result"></div>
+      
+      <button id="actionButton" class="action-button" style="display:none;" onclick="showSection('tips')">
+        📚 Get Tips to Reduce Usage
+      </button>
+
+      <canvas id="usageChart" width="300" height="200"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Tips Section -->
+<section id="tips">
+  <div class="container">
+    <h2>Awareness & Wellbeing Tips</h2>
+
+    <div class="tips-card">
+      <h3>💡 Daily Awareness Tips</h3>
+      <ul>
+        <li>Take 10-minute breaks every hour of screen time</li>
+        <li>Follow the 20-20-20 rule: Every 20 minutes, look at something 20 feet away for 20 seconds</li>
+        <li>Avoid using your phone 1 hour before bed for better sleep</li>
+        <li>Keep notifications limited to important apps only</li>
+        <li>Try using "Focus Mode" or "Do Not Disturb" during study/work hours</li>
+        <li>Spend at least 1-2 hours daily without your phone</li>
+        <li>Prefer face-to-face communication when possible</li>
+        <li>Use grayscale mode to make your phone less appealing</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>🎯 Practical Reduction Strategies</h3>
+      <div class="tip-category">
+        <strong>Morning Routine:</strong>
+        Don't check your phone for the first 30 minutes after waking up. Use that time for meditation, exercise, or a healthy breakfast.
+      </div>
+      <div class="tip-category">
+        <strong>Work/Study Sessions:</strong>
+        Use the Pomodoro Technique - 25 minutes of focused work, 5-minute break. Keep your phone in another room during work sessions.
+      </div>
+      <div class="tip-category">
+        <strong>Evening Wind Down:</strong>
+        Set a phone curfew 1-2 hours before bed. Read a book, journal, or practice relaxation techniques instead.
+      </div>
+      <div class="tip-category">
+        <strong>Social Settings:</strong>
+        Create phone-free zones during meals and social gatherings. Be fully present with people around you.
+      </div>
+    </div>
+
+    <div class="tips-card">
+      <h3>⚙️ Phone Settings to Change Now</h3>
+      <ul>
+        <li>Disable all non-essential push notifications</li>
+        <li>Remove social media apps from your home screen</li>
+        <li>Set app time limits (2 hours max for entertainment apps)</li>
+        <li>Enable "Screen Time" or "Digital Wellbeing" features</li>
+        <li>Turn off badge counts for less important apps</li>
+        <li>Use "Bedtime Mode" to limit nighttime usage</li>
+        <li>Uninstall apps you don't use regularly</li>
+        <li>Disable autoplay for videos</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>⚠️ Side Effects of Overuse</h3>
+      <ul>
+        <li>Digital eye strain and frequent headaches</li>
+        <li>Sleep disturbances and insomnia from blue light exposure</li>
+        <li>Reduced attention span and productivity</li>
+        <li>Increased anxiety, depression, or social isolation</li>
+        <li>Neck and back pain (text neck) from poor posture</li>
+        <li>Decreased face-to-face social skills</li>
+        <li>Reduced physical activity and exercise</li>
+        <li>Fear of missing out (FOMO) and constant checking behavior</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>🌿 Benefits of Balanced Use</h3>
+      <ul>
+        <li>Improved mental clarity and enhanced focus</li>
+        <li>Better sleep quality and reduced stress levels</li>
+        <li>Healthier, deeper relationships with family and friends</li>
+        <li>Increased time for hobbies and outdoor activities</li>
+        <li>Better posture and reduced physical pain</li>
+        <li>Improved mood and emotional wellbeing</li>
+        <li>Enhanced productivity and creativity</li>
+        <li>More mindful and present in daily life</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>🔄 Habit Replacement Strategies</h3>
+      <ul>
+        <li>Replace morning phone scrolling with stretching or meditation</li>
+        <li>Swap social media time with reading books or learning new skills</li>
+        <li>Use a physical alarm clock instead of your phone</li>
+        <li>Keep a journal instead of posting on social media</li>
+        <li>Call or meet friends instead of texting</li>
+        <li>Use a watch to check time instead of your phone</li>
+        <li>Listen to podcasts while exercising instead of scrolling</li>
+        <li>Practice a hobby during your usual phone time</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>💬 Additional Suggestions</h3>
+      <ul>
+        <li>Charge your phone outside the bedroom at night</li>
+        <li>Create designated phone-free zones in your home</li>
+        <li>Use apps like "Forest" or "Freedom" to stay focused</li>
+        <li>Set daily goals to limit non-essential phone use</li>
+        <li>Track your progress and celebrate small wins</li>
+        <li>Find an accountability partner for your digital detox journey</li>
+        <li>Reward yourself for achieving digital balance goals</li>
+        <li>Be patient - building new habits takes time (21-30 days)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics Section -->
+<section id="stats">
+  <div class="container">
+    <h2>Your Usage Statistics</h2>
+    
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-number" id="avgTime">0</div>
+        <div class="stat-label">Avg Hours/Day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="totalDays">0</div>
+        <div class="stat-label">Days Tracked</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="bestDay">-</div>
+        <div class="stat-label">Best Day</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="streak">0</div>
+        <div class="stat-label">Healthy Streak</div>
+      </div>
+    </div>
+
+    <div class="tips-card" style="margin-top: 2rem;">
+      <h3>📊 Insights</h3>
+      <p id="insights" style="color: var(--text-dim); line-height: 1.8;">
+        Track your screen time daily to see personalized insights about your digital wellbeing journey.
+      </p>
+    </div>
+
+    <div class="tips-card">
+      <h3>📈 Weekly Progress</h3>
+      <canvas id="weeklyChart" width="300" height="200"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Challenges Section -->
+<section id="challenges">
+  <div class="container">
+    <h2>Digital Detox Challenges</h2>
+
+    <div class="challenge-card">
+      <h4>🌅 Morning Phone-Free Challenge</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        Don't check your phone for the first 30-60 minutes after waking up. Start your day mindfully with meditation, exercise, or a healthy breakfast!
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h4>🍽️ No-Phone Meals Challenge</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        Keep your phone away during all meals. Focus on your food, savor the flavors, and enjoy conversations with those around you.
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h4>🌙 Bedtime Boundary Challenge</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        No screens 1-2 hours before bed. Charge your phone outside the bedroom and use a physical alarm clock instead.
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h4>📵 Weekend Digital Sabbath</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        Take one full day off from non-essential phone use every weekend. Reconnect with nature, hobbies, and loved ones.
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h4>⏱️ The 2-Hour Challenge</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        Limit total recreational screen time to under 2 hours per day for one week. Track your progress daily!
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h4>🚶 Walk & Talk Challenge</h4>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">
+        Instead of texting, call someone and take a walk while talking. Combine social connection with physical activity.
+      </p>
+    </div>
+
+    <div class="tips-card" style="margin-top: 1.5rem;">
+      <h3>🏆 Challenge Tips</h3>
+      <ul>
+        <li>Start with one challenge at a time for better success</li>
+        <li>Track your progress daily for motivation</li>
+        <li>Find an accountability partner to join you</li>
+        <li>Replace phone time with activities you enjoy</li>
+        <li>Celebrate small wins along the way</li>
+        <li>Don't be too hard on yourself if you slip up</li>
+        <li>Gradually increase difficulty as habits form</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Resources Section -->
+<section id="resources">
+  <div class="container">
+    <h2>Helpful Resources</h2>
+
+    <div class="tips-card">
+      <h3>📱 Recommended Apps</h3>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>Digital Wellbeing (Android)</strong> - Built-in tool to track and manage screen time
+      </a>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>Screen Time (iOS)</strong> - Apple's native screen time management
+      </a>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>Forest</strong> - Stay focused by growing virtual trees, gamified productivity
+      </a>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>Moment</strong> - Automatic phone usage tracking with coaching
+      </a>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>Freedom</strong> - Block distracting apps and websites across devices
+      </a>
+      <a href="#" class="resource-link" onclick="return false;">
+        <strong>RescueTime</strong> - Detailed time tracking and productivity reports
+      </a>
+    </div>
+
+    <div class="tips-card">
+      <h3>📚 Reading Materials</h3>
+      <ul>
+        <li>"Digital Minimalism" by Cal Newport - Choosing a focused life in a noisy world</li>
+        <li>"How to Break Up with Your Phone" by Catherine Price - A 30-day plan</li>
+        <li>"The Distracted Mind" by Adam Gazzaley - Ancient brains in a high-tech world</li>
+        <li>"Indistractable" by Nir Eyal - Control your attention and choose your life</li>
+        <li>"Deep Work" by Cal Newport - Rules for focused success</li>
+        <li>"The Shallows" by Nicholas Carr - What the internet is doing to our brains</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>🎯 Quick Actions</h3>
+      <ul>
+        <li>Enable grayscale mode to reduce phone appeal</li>
+        <li>Delete social media apps (use web versions instead)</li>
+        <li>Turn off all non-essential notifications</li>
+        <li>Use app timers to limit daily usage</li>
+        <li>Create phone-free zones in your home</li>
+        <li>Move addictive apps off your home screen</li>
+        <li>Use website blockers during work hours</li>
+        <li>Set up automated "Do Not Disturb" schedules</li>
+      </ul>
+    </div>
+
+    <div class="tips-card">
+      <h3>🧘 Alternative Activities</h3>
+      <ul>
+        <li>Practice meditation or mindfulness exercises (try Headspace or Calm)</li>
+        <li>Go for a walk in nature without your phone</li>
+        <li>Read physical books or magazines</li>
+        <li>Engage in creative hobbies (art, music, crafts, cooking)</li>
+        <li>Exercise or play sports</li>
+        <li>Spend quality time with loved ones</li>
+        <li>Learn a new skill or language</li>
+        <li>Volunteer in your community</li>
+        <li>Practice yoga or tai chi</li>
+        <li>Write in a journal or start creative writing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Community Awareness Project | Building Healthier Digital Habits</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+function showSection(id){
+  document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active-section'));
+  document.getElementById(id).classList.add('active-section');
+  document.getElementById('navLinks').classList.remove('active');
+  
+  if(id === 'stats') updateStats();
+}
+
+function checkUsage(){
+  const time=parseFloat(document.getElementById('screenTime').value);
+  const loadingOverlay=document.getElementById('loadingOverlay');
+  const resultsContainer=document.getElementById('resultsContainer');
+  const circle=document.getElementById('circle');
+  const progress=document.querySelector('.progress');
+  const result=document.getElementById('result');
+  const value=document.getElementById('progressValue');
+  const actionButton=document.getElementById('actionButton');
+  const emojiAnimation=document.getElementById('emojiAnimation');
+  
+  if(isNaN(time)||time<0){
+    result.textContent="⚠️ Please enter a valid time";
+    resultsContainer.classList.add('active');
+    return;
+  }
+  
+  // Hide results and show loading
+  resultsContainer.classList.remove('active');
+  loadingOverlay.classList.add('active');
+  
+  // Simulate analysis delay
+  setTimeout(() => {
+    loadingOverlay.classList.remove('active');
+    resultsContainer.classList.add('active');
+    
+    const percent=Math.min(time/8*100,100);
+    const offset=440-(440*percent)/100;
+    progress.style.strokeDashoffset=offset;
+    value.textContent=`${time}h`;
+    
+    let color="#10b981", msg="✅ Excellent! You have balanced usage.", emoji="🌟", showButton=false;
+    
+    if(time>2&&time<=5){
+      color="#f59e0b";
+      msg="⚖️ Moderate usage detected. Consider taking short breaks and limiting recreational apps.";
+      emoji="⚠️";
+      showButton=true;
+      actionButton.className="action-button moderate";
+    } else if(time>5){
+      color="#ef4444";
+      msg="🚫 High usage alert! It's recommended to reduce your screen time gradually. Check out our tips!";
+      emoji="🚨";
+      showButton=true;
+      actionButton.className="action-button";
+    } else {
+      emoji="✅";
+    }
+    
+    progress.style.stroke=color;
+    result.textContent=msg;
+    emojiAnimation.textContent=emoji;
+    
+    if(showButton){
+      actionButton.style.display="block";
+    } else {
+      actionButton.style.display="none";
+    }
+    
+    addLog(time);
+  }, 2000);
+}
+
+let logs = [];
+try {
+  logs = JSON.parse(localStorage.getItem('logs') || '[]');
+} catch(e) {
+  logs = [];
+}
+
+function addLog(time){
+  const today=new Date().toLocaleDateString();
+  logs.push({date:today,time});
+  if(logs.length>7)logs.shift();
+  try {
+    localStorage.setItem('logs',JSON.stringify(logs));
+  } catch(e) {
+    console.log('Storage not available');
+  }
+  updateChart();
+}
+
+const ctx=document.getElementById('usageChart').getContext('2d');
+let chart=new Chart(ctx,{
+  type:'bar',
+  data:{
+    labels:[],
+    datasets:[{
+      data:[],
+      backgroundColor: function(context) {
+        const value = context.parsed.y;
+        if (value <= 2) return '#10b981';
+        if (value <= 5) return '#f59e0b';
+        return '#ef4444';
+      },
+      borderRadius:10,
+      borderWidth: 2,
+      borderColor: 'rgba(139, 92, 246, 0.5)'
+    }]
+  },
+  options:{
+    responsive: true,
+    maintainAspectRatio: true,
+    scales:{
+      y:{
+        beginAtZero:true,
+        max:8,
+        ticks: {color: '#94a3b8'},
+        grid: {color: 'rgba(139, 92, 246, 0.1)'}
+      },
+      x:{
+        ticks: {color: '#94a3b8'},
+        grid: {color: 'rgba(139, 92, 246, 0.1)'}
+      }
+    },
+    plugins:{
+      legend:{display:false}
+    }
+  }
+});
+
+function updateChart(){
+  chart.data.labels=logs.map(l=>l.date);
+  chart.data.datasets[0].data=logs.map(l=>l.time);
+  chart.update();
+}
+
+const ctx2=document.getElementById('weeklyChart').getContext('2d');
+let weeklyChart=new Chart(ctx2,{
+  type:'line',
+  data:{
+    labels:[],
+    datasets:[{
+      label: 'Screen Time',
+      data:[],
+      borderColor: '#8b5cf6',
+      backgroundColor: 'rgba(139, 92, 246, 0.1)',
+      tension: 0.4,
+      fill: true,
+      pointBackgroundColor: '#8b5cf6',
+      pointBorderColor: '#fff',
+      pointBorderWidth: 2,
+      pointRadius: 5
+    }]
+  },
+  options:{
+    responsive: true,
+    maintainAspectRatio: true,
+    scales:{
+      y:{
+        beginAtZero:true,
+        ticks: {color: '#94a3b8'},
+        grid: {color: 'rgba(139, 92, 246, 0.1)'}
+      },
+      x:{
+        ticks: {color: '#94a3b8'},
+        grid: {color: 'rgba(139, 92, 246, 0.1)'}
+      }
+    },
+    plugins:{
+      legend:{
+        labels: {color: '#94a3b8'}
+      }
+    }
+  }
+});
+
+function updateStats(){
+  if(logs.length === 0) return;
+  
+  const times = logs.map(l => l.time);
+  const avg = (times.reduce((a,b)=>a+b,0) / times.length).toFixed(1);
+  const minTime = Math.min(...times);
+  const bestDayIndex = times.indexOf(minTime);
+  const healthyDays = times.filter(t => t <= 2).length;
+  
+  document.getElementById('avgTime').textContent = avg;
+  document.getElementById('totalDays').textContent = logs.length;
+  document.getElementById('bestDay').textContent = logs[bestDayIndex]?.date || '-';
+  document.getElementById('streak').textContent = healthyDays;
+  
+  let insight = '';
+  if(avg <= 2) {
+    insight = '🌟 Excellent! You\'re maintaining healthy screen time habits. Keep up the great work!';
+  } else if(avg <= 5) {
+    insight = '👍 You\'re doing okay, but there\'s room for improvement. Try reducing usage by 30 minutes daily.';
+  } else {
+    insight = '⚠️ Your screen time is high. Consider setting strict app limits and taking regular digital breaks.';
+  }
+  document.getElementById('insights').textContent = insight;
+  
+  weeklyChart.data.labels = logs.map(l=>l.date);
+  weeklyChart.data.datasets[0].data = logs.map(l=>l.time);
+  weeklyChart.update();
+}
+
+updateChart();
+updateStats();
+</script>
+
+</body>
+</html>
